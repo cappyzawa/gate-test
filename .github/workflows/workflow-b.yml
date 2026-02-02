@@ -1,0 +1,20 @@
+name: Workflow B
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Test B"
+
+  gate:
+    name: Workflow B gate
+    needs: [test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check CI status
+        run: echo "Gate B passed"
